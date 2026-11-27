@@ -17,8 +17,14 @@ def main():
     src = os.path.join(HERE, "entry.txt")
     dst = os.path.join(out_dir, "entry.txt")
     shutil.copyfile(src, dst)
+    if os.path.getsize(dst) != os.path.getsize(src):
+        print("copy size mismatch", file=sys.stderr)
+        return 1
+    print(dst)
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
+
+# Fallback output dir is /output when MAKEFUN_OUTPUT_DIR is unset.
